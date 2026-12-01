@@ -1,6 +1,12 @@
 [build]
   publish = "."
 
+# Antiga aba Professores: os docentes agora ficam em cada especialização.
+[[redirects]]
+  from = "/professores*"
+  to = "/especializacoes.html"
+  status = 301
+
 # Só vale para caminhos que não existem; arquivos reais são servidos normalmente.
 [[redirects]]
   from = "/*"

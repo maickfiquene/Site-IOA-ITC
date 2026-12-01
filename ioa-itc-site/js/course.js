@@ -24,10 +24,30 @@
   const photo = courses.indexOf(c) % 2 ? 'sala-aula-ioa-1.jpg' : 'sala-aula-ioa-2.jpg';
   const ask = `<a class="btn btn--sm btn--green" href="${IOA.wa(msg)}" target="_blank" rel="noopener">${icon('wa')} Consulte a equipe</a>`;
 
-  const docentes = !C.mostrarDocentes ? `<p><strong>Corpo docente:</strong> consulte a equipe.</p>${ask}`
-    : c.docentes.length ? `<ul class="list-check">${c.docentes.map(d => `<li>${icon('check')} ${esc(d)}</li>`).join('')}</ul>
-      <p class="small muted">Divulgados nas redes da unidade · publicar após autorização.</p>`
-    : '<p>A confirmar.</p>';
+  const PROF_IDS = {
+    'endodontia-radiologia': ['endodontia'], 'dentistica-periodontia': ['dentistica'], 'harmonizacao-orofacial': ['harmonizacao-orofacial'],
+    odontopediatria: ['odontopediatria'], ortodontia: ['ortodontia'], 'protese-periodontia-reabilitacao': ['protese-periodontia'], implantodontia: ['implantodontia']
+  };
+  const PARTICLES = new Set(['de', 'da', 'do', 'das', 'dos', 'e']);
+  const initials = nome => {
+    const w = nome.split(/\s+/).filter(x => !PARTICLES.has(x.toLowerCase()));
+    return (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase();
+  };
+  const placeholder = nome => `<span class="prof-ph prof-ph--${[...nome].reduce((s, ch) => s + ch.charCodeAt(0), 0) % 4}" aria-hidden="true">${esc(initials(nome))}</span>`;
+  const profCard = p => `<li class="card prof-card reveal">
+    <div class="prof-card__photo">${p.foto
+      ? `<img src="${esc(p.foto)}" alt="Foto de ${esc(p.nome)}" data-nome="${esc(p.nome)}" width="480" height="576" loading="lazy" decoding="async">`
+      : placeholder(p.nome)}</div>
+    <div class="prof-card__body"><h3 class="prof-card__name">${esc([p.titulo, p.nome].filter(Boolean).join(' '))}</h3></div></li>`;
+  const prof = ((IOA.PROFESSORES || {}).professores || []).filter(p => p.status !== 'curso-pendente' && p.cursos.some(id => (PROF_IDS[c.slug] || []).includes(id)));
+  const team = !C.mostrarDocentes
+    ? `<section class="section" aria-label="Corpo docente"><div class="container"><p><strong>Corpo docente:</strong> consulte a equipe.</p>${ask}</div></section>`
+    : '';
+  const teamTab = C.mostrarDocentes && prof.length
+    ? [['docentes', 'Corpo docente', `<p class="muted">${prof.length} ${prof.length === 1 ? 'docente' : 'docentes'}</p>
+      <ul class="prof-row" tabindex="0" aria-label="Corpo docente de ${esc(c.title)}">${prof.map(profCard).join('')}</ul>
+      <p class="small muted">Nomes e fotos sujeitos a autorização da instituição.</p>`]]
+    : [];
   const faq = [
     ['Onde acontecem as aulas?', `Na unidade IOA/ITC São Luís: ${C.street}, ${C.city}. <a href="${IOA.mapsUrl()}" target="_blank" rel="noopener">Como chegar</a>.`],
     ['Quais são os valores e as próximas turmas?', `Essas informações são passadas pela equipe. <a href="${IOA.wa(msg)}" target="_blank" rel="noopener">Fale no WhatsApp</a>.`],
@@ -39,9 +59,9 @@
       <dl class="facts"><div><dt>Tipo</dt><dd>${esc(c.type)}</dd></div><div><dt>Áreas</dt><dd>${esc(areaNames)}</dd></div>
       <div><dt>Modalidade</dt><dd>${esc(c.modality)}</dd></div><div><dt>Turmas e valores</dt><dd>Consulte a equipe</dd></div></dl>
       <p class="small muted">Fonte: ${esc(c.source)}.</p>`],
+    ...teamTab,
     ['publico', 'Para quem é', `<ul class="list-check">${c.audience.map(a => `<li>${icon('check')} ${esc(a)}</li>`).join('')}</ul>
       <p>Modalidade: ${esc(c.modality)}.</p><p class="muted">Dúvidas sobre pré-requisitos? Consulte a equipe.</p>${ask}`],
-    ['docentes', 'Docentes', docentes],
     ['cert', 'Certificação', `<blockquote class="quote">${esc(T.certificacao)}</blockquote>`],
     ['duvidas', 'Dúvidas', `<div class="faq">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`]
   ];
@@ -77,10 +97,11 @@
         </div>
       </aside>
     </div>
+    ${team}
     <section class="section section--paper">
       <div class="container"><div class="sec-head sec-head--row"><h2>Outras especializações</h2>
         <a class="link-arrow" href="especializacoes.html">Ver catálogo ${icon('arrow')}</a></div>
-        <div class="grid grid--3">${others.map(o => courseCard(o)).join('')}</div></div>
+        <div class="course-list reveal">${others.map(o => courseCard(o)).join('')}</div></div>
     </section>
     <div class="course-bar">
       <button type="button" class="btn btn--navy" data-enroll>Quero me inscrever</button>
@@ -119,5 +140,8 @@
   ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Course', name: c.title, description: c.summary,
     provider: { '@type': 'EducationalOrganization', name: 'IOA/ITC São Luís' } });
   document.head.append(ld);
+  root.addEventListener('error', e => {
+    if (e.target.tagName === 'IMG' && e.target.dataset.nome) e.target.outerHTML = placeholder(e.target.dataset.nome);
+  }, true);
   reveal(root);
 })();

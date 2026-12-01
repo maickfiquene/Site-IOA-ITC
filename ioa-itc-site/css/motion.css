@@ -13,6 +13,18 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 }
 .js [data-reveal="off"] { opacity: 1; transform: none; transition: none; }
 
+/* Lista de especializações: o contêiner dispara, as linhas entram em stagger só por CSS */
+.js .course-list[data-reveal] { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .js.motion .course-list > .course-card {
+    opacity: 0; transform: translate3d(0, 20px, 0);
+    transition: opacity .6s var(--ease-m), transform .6s var(--ease-m); transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  .js.motion .course-list.is-visible > .course-card { opacity: 1; transform: none; }
+  .course-list > :nth-child(2) { --i: 1; } .course-list > :nth-child(3) { --i: 2; } .course-list > :nth-child(4) { --i: 3; }
+  .course-list > :nth-child(5) { --i: 4; } .course-list > :nth-child(6) { --i: 5; } .course-list > :nth-child(n+7) { --i: 6; }
+}
+
 /* Acima da dobra: entrada só por CSS, sem depender de JS */
 @media (prefers-reduced-motion: no-preference) {
   .js :is(.hero__in, .phero__in, .nf__in) > * { animation: m-rise .7s var(--ease-m) both; }
@@ -30,13 +42,13 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 @keyframes m-kb { from { transform: scale(1.02); } to { transform: scale(1.14) translate3d(-1.5%, -1%, 0); } }
 
 /* Cards: elevação por sombra em pseudo-elemento (só opacity) */
-.motion .course-card, .motion .path-card { position: relative; isolation: isolate; transition: transform .45s var(--ease-m); }
-.motion .course-card:hover, .motion .path-card:hover { transform: translate3d(0, -6px, 0); box-shadow: var(--shadow); }
-.motion .course-card::after, .motion .path-card::after {
+.motion .path-card { position: relative; isolation: isolate; transition: transform .45s var(--ease-m); }
+.motion .path-card:hover { transform: translate3d(0, -6px, 0); box-shadow: var(--shadow); }
+.motion .path-card::after {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
   box-shadow: var(--shadow-lg); opacity: 0; transition: opacity .45s var(--ease-m);
 }
-.motion .course-card:hover::after, .motion .path-card:hover::after { opacity: 1; }
+.motion .path-card:hover::after { opacity: 1; }
 .motion .path-card__ico { transition: transform .45s var(--ease-m); }
 .motion .path-card:hover .path-card__ico { transform: scale(1.08) rotate(-4deg); }
 .motion .svc { transition: transform .4s var(--ease-m); }
@@ -57,11 +69,11 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 .motion .site-header, .motion .site-header__in, .motion .brand img { transition: transform .4s var(--ease-m); }
 .motion .brand img { transform-origin: left center; }
 .motion .site-header::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(255 255 255 / .7);
+  content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--surface) 70%, transparent);
   opacity: 0; transition: opacity .4s var(--ease-m);
 }
 .motion .site-header::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: 0 8px 24px rgb(12 28 69 / .12);
+  content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: var(--shadow);
   opacity: 0; transition: opacity .4s var(--ease-m);
 }
 .motion .site-header.is-scrolled { transform: translate3d(0, -8px, 0); }
@@ -75,7 +87,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 .motion .g-item__btn:hover img, .motion .g-item__btn:focus-visible img { transform: scale(1.07); }
 .motion .g-item__btn::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, transparent 45%, rgb(12 28 69 / .4)); opacity: 0; transition: opacity .4s var(--ease-m);
+  background: linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--navy) 40%, transparent)); opacity: 0; transition: opacity .4s var(--ease-m);
 }
 .motion .g-item__btn:hover::after, .motion .g-item__btn:focus-visible::after { opacity: 1; }
 .motion .lb { animation: m-fade .35s var(--ease-m) both; }

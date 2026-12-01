@@ -18,7 +18,7 @@
     [/atendente|humano|\bpessoa\b|falar com|whats|telefone|ligar|entrar em contato/,
       () => `Claro! Use o botão "Continuar com um atendente no WhatsApp" logo abaixo, ou ligue para ${a(C.phoneHref, C.phone)}.`],
     [/docente|professor|coordena|corpo/,
-      () => `O corpo docente de cada especialização é informado pela equipe.<br>${wa('Olá! Gostaria de saber sobre o corpo docente das especializações.')}`],
+      () => `${C.mostrarDocentes ? `O corpo docente aparece na página de cada especialização. ${a('especializacoes.html', 'Ver especializações')}<br>` : 'O corpo docente de cada especialização é informado pela equipe.<br>'}${wa('Olá! Gostaria de saber sobre o corpo docente das especializações.')}`],
     [/certific|\bmec\b|\bcfo\b|diploma|reconhec/, () => esc(T.certificacao)],
     [/endereco|\bonde\b|localiza|chegar|mapa|bairro|renascenca|carutapera/,
       () => `Estamos na ${esc(C.street)}, ${esc(C.city)}.<br>${a(IOA.mapsUrl(), 'Abrir no Google Maps', 1)}`],

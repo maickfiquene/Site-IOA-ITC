@@ -106,13 +106,15 @@
   const areaTags = (areas, cls = '') => areas.map(a => `<span class="tag ${cls}">${esc(IOA.AREAS[a] || a)}</span>`).join('');
 
   const courseCard = (c, { compare = false } = {}) => `
-    <article class="card course-card reveal">
-      <div class="course-card__tags">${areaTags(c.areas)}</div>
-      <h3 class="course-card__title"><a href="especializacao.html?slug=${encodeURIComponent(c.slug)}">${esc(c.title)}</a></h3>
-      <p class="course-card__meta">${esc(c.type)} · ${esc(c.modality)}</p>
-      <p class="course-card__note">Consulte turmas e valores</p>
+    <article class="course-card">
+      <div class="course-card__body">
+        <h3 class="course-card__title"><a href="especializacao.html?slug=${encodeURIComponent(c.slug)}">${esc(c.title)}</a></h3>
+        <p class="course-card__meta">${esc(c.type)} · ${esc(c.modality)}</p>
+        <p class="course-card__note">Consulte turmas e valores</p>
+        <div class="course-card__tags">${areaTags(c.areas)}</div>
+      </div>
       <div class="course-card__foot">
-        <a class="btn btn--sm btn--navy" href="especializacao.html?slug=${encodeURIComponent(c.slug)}" aria-label="Ver detalhes: ${esc(c.title)}">Ver detalhes ${icon('arrow')}</a>
+        <a class="link-arrow" href="especializacao.html?slug=${encodeURIComponent(c.slug)}" aria-label="Ver detalhes: ${esc(c.title)}">Ver detalhes ${icon('arrow')}</a>
         ${compare ? `<label class="check-compare"><input type="checkbox" data-compare="${esc(c.slug)}"> Comparar</label>` : ''}
       </div>
     </article>`;

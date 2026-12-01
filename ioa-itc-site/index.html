@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&(!('onpagereveal' in window)||location.protocol==='file:'))d.classList.add('vt-fallback');setTimeout(function(){if(!d.classList.contains('motion'))d.classList.remove('js','vt-fallback')},3000)})(document.documentElement)</script>
+  <script>(function(d){var t;try{t=localStorage.getItem('ioa_theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})(document.documentElement)</script>
   <title>IOA/ITC São Luís · Especializações odontológicas e Treinamento em Cadáveres</title>
   <meta name="description" content="IOA/ITC São Luís: especialização em ortodontia, harmonização orofacial e outras áreas em São Luís, treinamento com cadáveres frescos e clínica odontológica no Jardim Renascença.">
   <meta property="og:title" content="IOA/ITC São Luís">
@@ -26,18 +27,41 @@
 
   <main id="main">
     <section class="hero">
-      <img class="hero__bg" src="assets/img/fachada-noturna.jpg" alt="" width="1280" height="851" fetchpriority="high">
+      <img class="hero__bg" src="assets/img/fachada-ioa-itc-frontal.jpg" alt="" width="1280" height="851" fetchpriority="high">
       <div class="hero__in">
-        <span class="kicker anim-up">IOA · ITC · Universidade Ceuma</span>
-        <h1 class="anim-up">Formação avançada em saúde orofacial, com prática real</h1>
-        <p class="lead anim-up">Especializações odontológicas e treinamento com cadáveres frescos para profissionais da saúde, em São Luís.</p>
-        <div class="btns anim-up">
-          <a class="btn btn--gold" href="especializacoes.html">Ver especializações</a>
-          <a class="btn btn--ghost-lt" href="estrutura.html">Conhecer a estrutura</a>
-        </div>
-        <p class="anim-up"><a class="pill-gold" href="#localizacao" data-icon="pin">R. Carutapera, 5 · Jardim Renascença · São Luís – MA</a></p>
+        <span class="kicker anim-up">IOA · ITC São Luís</span>
+        <h1 class="anim-up">Duas frentes de formação avançada em uma só instituição.</h1>
+        <p class="lead anim-up">Ensino de alto nível, prática, tecnologia e evolução profissional para profissionais da saúde, em São Luís.</p>
+        <nav class="doors" aria-label="Escolha seu caminho">
+          <a class="door door--itc" href="treinamento-itc.html">
+            <span class="door__card">
+              <span class="door__ico" data-icon="flask"></span>
+              <span class="door__txt"><span class="door__tag">Treinamento</span><span class="door__title">Quero ser aluno ITC</span></span>
+              <span class="door__go" data-icon="arrow"></span>
+            </span>
+          </a>
+          <a class="door door--ioa" href="especializacoes.html">
+            <span class="door__card">
+              <span class="door__ico" data-icon="book"></span>
+              <span class="door__txt"><span class="door__tag">Especializações</span><span class="door__title">Quero ser aluno IOA</span></span>
+              <span class="door__go" data-icon="arrow"></span>
+            </span>
+          </a>
+          <a class="door door--clin" href="clinica.html">
+            <span class="door__card">
+              <span class="door__ico" data-icon="tooth"></span>
+              <span class="door__txt"><span class="door__tag">Clínica</span><span class="door__title">Quero ser paciente da clínica</span></span>
+              <span class="door__go" data-icon="arrow"></span>
+            </span>
+          </a>
+        </nav>
+        <p class="hero__links anim-up">
+          <a class="hero__link" href="estrutura.html" data-icon-after="arrow">Conhecer a estrutura</a>
+          <a class="pill-gold" href="#localizacao" data-icon="pin">R. Carutapera, 5 · Jardim Renascença · São Luís – MA</a>
+        </p>
       </div>
     </section>
+
 
     <section class="section" aria-labelledby="caminhos-t">
       <div class="container">
@@ -82,7 +106,7 @@
           </div>
           <a class="btn btn--ghost" href="especializacoes.html">Ver todas</a>
         </div>
-        <div class="grid grid--3" data-featured></div>
+        <div class="course-list reveal" data-featured></div>
       </div>
     </section>
 

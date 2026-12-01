@@ -3,8 +3,7 @@
   const C = IOA.CFG;
   const NAV = [
     ['index', 'index.html', 'Início'],
-    ['especializacoes', 'especializacoes.html', 'Especializações'],
-    ['professores', 'professores.html', 'Professores'],
+    ['especializacoes', 'especializacoes.html', 'Cursos IOA'],
     ['itc', 'treinamento-itc.html', 'Treinamento ITC'],
     ['estrutura', 'estrutura.html', 'Estrutura'],
     ['clinica', 'clinica.html', 'Clínica'],
@@ -17,6 +16,17 @@
   const cur = page === 'portal' ? ' aria-current="page"' : '';
   const portalBtn = cls => `<a class="${cls}" href="portal.html"${cur}>Portal do aluno <span class="soon">em breve</span></a>`;
 
+  /* Logo por tema: logo.png no claro, logo-ioa-itc-escuro.png no escuro */
+  const LOGOS = { light: ['assets/img/logo.png', 781, 250], dark: ['assets/img/logo-ioa-itc-escuro.png', 956, 301] };
+  const curLogo = () => LOGOS[document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'];
+  const logoAttrs = () => { const [src, w, h] = curLogo(); return `src="${src}" width="${w}" height="${h}" data-logo`; };
+  const syncLogos = () => {
+    const [src, w, h] = curLogo();
+    $$('img[data-logo]').forEach(img => { if (img.getAttribute('src') !== src) { img.src = src; img.width = w; img.height = h; } });
+  };
+
+  const themeIco = '<span class="theme-ico" aria-hidden="true"><svg class="theme-sun" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="theme-moon" viewBox="0 0 24 24" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></span>';
+
   const header = $('#site-header');
   if (header) {
     header.outerHTML = `
@@ -24,11 +34,12 @@
     <header class="site-header" id="top">
       <div class="container site-header__in">
         <a class="brand" href="index.html" aria-label="IOA | ITC São Luís · página inicial">
-          <img src="assets/img/logo.png" alt="IOA | ITC São Luís" width="781" height="250">
+          <img ${logoAttrs()} alt="IOA | ITC São Luís">
         </a>
         <nav class="nav" aria-label="Principal"><ul>${links('nav__link')}</ul></nav>
         <div class="site-header__cta">
           ${portalBtn('btn btn--ghost btn--sm portal-btn')}
+          <button type="button" class="icon-btn theme-toggle" aria-label="Modo escuro" aria-pressed="false">${themeIco}</button>
           <a class="btn btn--green btn--sm" href="${IOA.wa()}" target="_blank" rel="noopener">${icon('wa')}<span>Falar no WhatsApp</span></a>
           <button class="icon-btn menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mnav">${icon('menu')}</button>
         </div>
@@ -36,11 +47,12 @@
     </header>
     <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" hidden>
       <div class="mnav__head">
-        <img src="assets/img/logo.png" alt="" width="781" height="250">
+        <img ${logoAttrs()} alt="">
         <button class="icon-btn" type="button" data-mclose aria-label="Fechar menu">${icon('close')}</button>
       </div>
       <ul class="mnav__list">${links('mnav__link')}</ul>
       ${portalBtn('mnav__portal')}
+      <button type="button" class="mnav__theme theme-toggle" aria-pressed="false">${themeIco}<span>Modo escuro</span></button>
       <a class="btn btn--green btn--block" href="${IOA.wa()}" target="_blank" rel="noopener">${icon('wa')} Falar no WhatsApp</a>
     </div>`;
   }
@@ -51,8 +63,8 @@
     <footer class="site-footer">
       <div class="container site-footer__grid">
         <div>
-          <span class="plate"><img src="assets/img/logo.png" alt="IOA | ITC São Luís" width="781" height="250" loading="lazy"></span>
-          <p class="site-footer__txt">IOA · ITC · Universidade Ceuma. Formação avançada em saúde orofacial e treinamento com cadáveres frescos em São Luís.</p>
+          <span class="plate"><img ${logoAttrs()} alt="IOA | ITC São Luís" loading="lazy"></span>
+          <p class="site-footer__txt">IOA · ITC São Luís. Formação avançada em saúde orofacial e treinamento com cadáveres frescos em São Luís.</p>
         </div>
         <nav aria-label="Rodapé"><h2 class="foot-h">Navegação</h2><ul class="foot-list">${links('')}<li><a href="portal.html"${cur}>Portal do aluno</a></li></ul></nav>
         <div><h2 class="foot-h">Áreas</h2><ul class="foot-list">${Object.entries(IOA.AREAS).map(([k, v]) =>
@@ -93,6 +105,23 @@
     mnav.addEventListener('click', e => { if (e.target.closest('[data-mclose]')) closeMenu(); });
     matchMedia('(min-width: 1280px)').addEventListener('change', e => e.matches && closeMenu());
   }
+
+  const root = document.documentElement;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const stored = () => { try { return localStorage.getItem('ioa_theme'); } catch (e) { return null; } };
+  const syncTheme = () => $$('.theme-toggle').forEach(b => b.setAttribute('aria-pressed', root.dataset.theme === 'dark'));
+  const applyTheme = (t, save) => {
+    if (!reduceMotion.matches) { root.classList.add('theme-anim'); setTimeout(() => root.classList.remove('theme-anim'), 350); }
+    root.setAttribute('data-theme', t);
+    syncTheme();
+    syncLogos();
+    if (save) { try { localStorage.setItem('ioa_theme', t); } catch (e) {} }
+  };
+  document.addEventListener('click', e => {
+    if (e.target.closest('.theme-toggle')) applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => { if (!stored()) applyTheme(e.matches ? 'dark' : 'light', false); });
+  syncTheme();
 
   $$('[data-icon]').forEach(el => el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon) + ' '));
   $$('[data-icon-after]').forEach(el => el.insertAdjacentHTML('beforeend', ' ' + icon(el.dataset.iconAfter)));

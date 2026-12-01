@@ -15,7 +15,7 @@ IOA.TEXTOS = {
   estrutura: 'Nossa unidade conta com infraestrutura de ponta, salas de aula, laboratórios, centro cirúrgico, equipamentos modernos e ambientes preparados para uma aprendizagem prática, segura e alinhada às exigências da área da saúde. A tecnologia faz parte da experiência IOA/ITC São Luís.',
   localizacao: 'O IOA/ITC São Luís está localizado no Jardim Renascença, em uma unidade preparada para receber profissionais da saúde que buscam formação avançada, prática e atualização profissional.',
   itc: 'Treinamentos avançados com cadáveres frescos para profissionais da saúde. Estudo de vasos, nervos, músculos, planos anatômicos e áreas de atenção.',
-  chamada1: 'Comece o ano investindo na sua carreira profissional',
+  chamada1: 'Escolha a sua especialização',
   chamada2: 'Venha para o IOA ITC São Luís e especialize-se com quem é referência na área.',
   certificacao: 'Os cursos de pós-graduação lato sensu e especializações do IOA contam com certificação e parcerias com instituições credenciadas ao MEC e ao CFO.'
 };
@@ -68,7 +68,8 @@ IOA.GAL_CATS = {
 };
 
 IOA.PHOTOS_DEFAULT = [
-  { f: 'fachada-noturna.jpg', w: 1280, h: 851, cat: 'fachada', cap: 'Fachada da unidade', alt: 'Fachada iluminada à noite com o letreiro Instituto Orofacial das Américas' },
+  { f: 'fachada-ioa-itc-frontal.jpg', w: 2420, h: 1274, cat: 'fachada', cap: 'Fachada ITC e IOA', alt: 'Vista frontal da fachada à noite, com o ITC iluminado em verde e o IOA em azul' },
+  { f: 'fachada-noturna.jpg', w: 1280, h: 851, cat: 'fachada', cap: 'Fachada IOA', alt: 'Fachada iluminada à noite com o letreiro Instituto Orofacial das Américas' },
   { f: 'recepcao.jpg', w: 853, h: 1280, cat: 'recepcao', cap: 'Recepção', alt: 'Recepção da unidade com os logotipos do ITC e do IOA na parede' },
   { f: 'laboratorio-itc.jpg', w: 1280, h: 853, cat: 'laboratorio', cap: 'Laboratório do ITC', alt: 'Laboratório do ITC com macas de inox e focos de luz cirúrgicos' },
   { f: 'auditorio-itc.jpg', w: 1280, h: 853, cat: 'auditorio', cap: 'Auditório', alt: 'Auditório com fileiras de cadeiras e o logotipo do ITC' },
