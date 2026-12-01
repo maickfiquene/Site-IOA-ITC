@@ -80,6 +80,7 @@
   $$('[data-close-filters]').forEach(b => b.addEventListener('click', closePanel));
   matchMedia('(min-width: 900px)').addEventListener('change', e => e.matches && closePanel());
 
+  const CMP_MIN = 2, CMP_MAX = 4;
   function renderBar() {
     bar.hidden = !st.cmp.length;
     document.body.classList.toggle('has-cmp', st.cmp.length > 0);
@@ -87,16 +88,16 @@
       const c = courses.find(x => x.slug === s);
       return `<li><span>${esc(c.title)}</span><button type="button" class="cmp-x" data-cmp-rm="${s}" aria-label="Remover ${esc(c.title)} da comparação">${icon('close')}</button></li>`;
     }).join('');
-    $('[data-cmp-go]', bar).disabled = st.cmp.length < 2;
-    $('[data-cmp-n]', bar).textContent = `${st.cmp.length}/3`;
+    $('[data-cmp-go]', bar).disabled = st.cmp.length < CMP_MIN;
+    $('[data-cmp-n]', bar).textContent = `${st.cmp.length}/${CMP_MAX}`;
+    $('[data-cmp-msg]').textContent = st.cmp.length && st.cmp.length < CMP_MIN ? `Selecione pelo menos ${CMP_MIN} especializações para comparar.` : '';
   }
   const setCmp = (slug, on) => {
     if (on && !st.cmp.includes(slug)) {
-      if (st.cmp.length >= 3) { $('[data-cmp-msg]').textContent = 'Você pode comparar até 3 especializações.'; return false; }
+      if (st.cmp.length >= CMP_MAX) { $('[data-cmp-msg]').textContent = `Você pode comparar até ${CMP_MAX} especializações.`; return false; }
       st.cmp.push(slug);
     }
     if (!on) st.cmp = st.cmp.filter(s => s !== slug);
-    $('[data-cmp-msg]').textContent = '';
     renderBar();
     return true;
   };
