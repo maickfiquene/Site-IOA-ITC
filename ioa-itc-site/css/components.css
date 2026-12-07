@@ -37,10 +37,9 @@
 /* Header */
 .site-header {
   position: fixed; inset: 0 0 auto; z-index: 50; height: var(--header-total); padding-top: var(--safe-t);
-  background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: saturate(1.4) blur(10px);
+  /* Fundo sólido, sem desfoque: o Safari do iOS só pinta a área do relógio com a cor do header se ele for opaco */
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
-  /* Cobre a faixa acima do topo (rubber-band do iOS), para a capa nunca aparecer por cima do header */
-  box-shadow: 0 calc(-1 * var(--header-total)) 0 var(--surface);
 }
 .site-header__in { height: 100%; display: flex; align-items: center; gap: 20px; }
 .brand img { height: 42px; width: auto; }

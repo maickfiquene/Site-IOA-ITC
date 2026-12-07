@@ -109,7 +109,12 @@
   const root = document.documentElement;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const stored = () => { try { return localStorage.getItem('ioa_theme'); } catch (e) { return null; } };
-  const syncTheme = () => $$('.theme-toggle').forEach(b => b.setAttribute('aria-pressed', root.dataset.theme === 'dark'));
+  const syncThemeColor = () => {
+    let m = document.querySelector('meta[name="theme-color"]');
+    if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.append(m); }
+    m.content = getComputedStyle(root).getPropertyValue('--surface').trim() || '#ffffff';
+  };
+  const syncTheme = () => { $$('.theme-toggle').forEach(b => b.setAttribute('aria-pressed', root.dataset.theme === 'dark')); syncThemeColor(); };
   const applyTheme = (t, save) => {
     if (!reduceMotion.matches) { root.classList.add('theme-anim'); setTimeout(() => root.classList.remove('theme-anim'), 350); }
     root.setAttribute('data-theme', t);
