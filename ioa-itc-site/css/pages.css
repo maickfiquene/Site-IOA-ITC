@@ -152,7 +152,7 @@
   .cat-tools { grid-template-columns: 1fr 240px; }
   .filters-btn, .filters__head .icon-btn, .filters__foot { display: none; }
   .cat-layout { grid-template-columns: 250px 1fr; align-items: start; }
-  .filters { position: sticky; top: calc(var(--header-h) + 20px); transform: none; visibility: visible; box-shadow: none; border: 1px solid var(--line); border-radius: var(--r-lg); max-height: none; padding: 20px; z-index: 1; transition: none; }
+  .filters { position: sticky; top: calc(var(--header-total) + 20px); transform: none; visibility: visible; box-shadow: none; border: 1px solid var(--line); border-radius: var(--r-lg); max-height: none; padding: 20px; z-index: 1; transition: none; }
 }
 
 .cmp-bar {
@@ -202,7 +202,7 @@ body.has-course-bar .mbar { display: none; }
 .list-check .ico { color: var(--green-ink); }
 @media (min-width: 900px) {
   .course-layout { grid-template-columns: 1fr 340px; align-items: start; gap: 48px; }
-  .course-side { display: block; position: sticky; top: calc(var(--header-h) + 24px); margin-top: 8px; }
+  .course-side { display: block; position: sticky; top: calc(var(--header-total) + 24px); margin-top: 8px; }
   .course-bar { display: none; }
   body.has-course-bar { padding-bottom: 0; }
 }

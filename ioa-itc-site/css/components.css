@@ -36,9 +36,11 @@
 
 /* Header */
 .site-header {
-  position: fixed; inset: 0 0 auto; z-index: 50; height: var(--header-h);
+  position: fixed; inset: 0 0 auto; z-index: 50; height: var(--header-total); padding-top: var(--safe-t);
   background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: saturate(1.4) blur(10px);
   border-bottom: 1px solid var(--line);
+  /* Cobre a faixa acima do topo (rubber-band do iOS), para a capa nunca aparecer por cima do header */
+  box-shadow: 0 calc(-1 * var(--header-total)) 0 var(--surface);
 }
 .site-header__in { height: 100%; display: flex; align-items: center; gap: 20px; }
 .brand img { height: 42px; width: auto; }
@@ -58,7 +60,7 @@
 
 .mnav {
   position: fixed; inset: 0; z-index: 120; background: var(--surface); background-image: var(--diag-dk);
-  display: flex; flex-direction: column; gap: 18px; padding: 14px 16px calc(24px + var(--safe-b)); overflow-y: auto;
+  display: flex; flex-direction: column; gap: 18px; padding: calc(14px + var(--safe-t)) 16px calc(24px + var(--safe-b)); overflow-y: auto;
 }
 .mnav__head { display: flex; justify-content: space-between; align-items: center; }
 .mnav__head img { height: 40px; width: auto; }
@@ -270,7 +272,7 @@ body.has-cmp .chat-fab { bottom: calc(var(--mbar-h) + var(--safe-b) + 150px); }
 body.has-course-bar .chat-fab { bottom: calc(80px + var(--safe-b)); }
 .chat {
   position: fixed; inset: 0; z-index: 140; background: var(--surface); display: grid; grid-template-rows: auto 1fr auto auto auto;
-  padding-bottom: var(--safe-b);
+  padding-top: var(--safe-t); padding-bottom: var(--safe-b);
 }
 .chat__head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--navy); color: var(--on-dark); }
 .chat__head .icon-btn { background: transparent; color: var(--on-dark); border-color: color-mix(in srgb, var(--on-dark) 30%, transparent); }

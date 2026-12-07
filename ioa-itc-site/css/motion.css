@@ -66,7 +66,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 .motion .input, .motion .form .check, .motion .contact-list a { transition: none; }
 
 /* Header que encolhe ao rolar */
-.motion .site-header, .motion .site-header__in, .motion .brand img { transition: transform .4s var(--ease-m); }
+.motion .brand img { transition: transform .4s var(--ease-m); }
 .motion .brand img { transform-origin: left center; }
 .motion .site-header::before {
   content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--surface) 70%, transparent);
@@ -76,8 +76,6 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
   content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: var(--shadow);
   opacity: 0; transition: opacity .4s var(--ease-m);
 }
-.motion .site-header.is-scrolled { transform: translate3d(0, -8px, 0); }
-.motion .site-header.is-scrolled .site-header__in { transform: translate3d(0, 4px, 0); }
 .motion .site-header.is-scrolled .brand img { transform: scale(.86); }
 .motion .site-header.is-scrolled::before, .motion .site-header.is-scrolled::after { opacity: 1; }
 
