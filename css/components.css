@@ -110,6 +110,14 @@
 .foot-list--ico .ico { margin-top: 3px; color: var(--gold-2); }
 .site-footer__base { border-top: 1px solid color-mix(in srgb, var(--on-dark) 12%, transparent); padding-block: 20px; font-size: .85rem; display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; }
 .site-footer__base p { margin: 0; }
+/* Assinatura: última linha; padding-bottom deixa espaço para o botão de atendimento */
+.site-footer__sign { border-top: 1px solid color-mix(in srgb, var(--on-dark) 12%, transparent); padding-block: 6px 76px; text-align: center; }
+.site-footer__sign p { margin: 0; }
+.site-footer__sign small { font-size: .8rem; color: var(--on-dark-3); font-weight: 400; }
+.site-footer__sign a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold-2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.site-footer__sign a:hover { color: var(--on-dark); text-decoration: underline; }
+@media (min-width: 900px) { .site-footer__sign { text-align: right; } }
+@media (min-width: 1080px) { .site-footer__sign { padding-bottom: 88px; } }
 @media (min-width: 600px) { .site-footer__grid { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 900px) { .site-footer__grid { grid-template-columns: 1.4fr 1fr 1fr 1.3fr; } }
 

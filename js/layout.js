@@ -86,6 +86,9 @@
         <p><a href="privacidade.html">Política de privacidade</a> · Razão social e CNPJ: a informar</p>
         <p>Protótipo acadêmico · conteúdo sujeito a validação pela instituição</p>
       </div>
+      <div class="container site-footer__sign">
+        <p><small>Site desenvolvido por <a href="https://www.linkedin.com/in/maick-brahim-fiquene-46214335a" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Maick Brahim Fiquene (abre em nova aba)">Maick Brahim Fiquene</a></small></p>
+      </div>
     </footer>
     <nav class="mbar" aria-label="Ações rápidas">${MBAR.map(([k, h, ico, t]) =>
       `<a href="${k === 'index' && page === 'index' ? '#' : h}"${k === page ? ' aria-current="page"' : ''}>${icon(ico)}<span>${t}</span></a>`).join('')}
