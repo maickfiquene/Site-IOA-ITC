@@ -11,6 +11,12 @@
     ['contato', 'contato.html', 'Contato']
   ];
   const page = document.body.dataset.page;
+  const MBAR = [
+    ['index', 'index.html', 'home', 'Início'],
+    ['especializacoes', 'especializacoes.html', 'book', 'IOA'],
+    ['itc', 'treinamento-itc.html', 'flask', 'ITC'],
+    ['clinica', 'clinica.html', 'tooth', 'Clínica']
+  ];
   const links = cls => NAV.map(([k, h, t]) =>
     `<li><a class="${cls}" href="${h}"${k === page ? ' aria-current="page"' : ''}>${t}</a></li>`).join('');
   const cur = page === 'portal' ? ' aria-current="page"' : '';
@@ -81,10 +87,8 @@
         <p>Protótipo acadêmico · conteúdo sujeito a validação pela instituição</p>
       </div>
     </footer>
-    <nav class="mbar" aria-label="Ações rápidas">
-      <a href="especializacoes.html">${icon('book')}<span>Especializações</span></a>
-      <a href="estrutura.html">${icon('grid')}<span>Estrutura</span></a>
-      <a href="${IOA.wa()}" target="_blank" rel="noopener" class="mbar__wa">${icon('wa')}<span>WhatsApp</span></a>
+    <nav class="mbar" aria-label="Ações rápidas">${MBAR.map(([k, h, ico, t]) =>
+      `<a href="${k === 'index' && page === 'index' ? '#' : h}"${k === page ? ' aria-current="page"' : ''}>${icon(ico)}<span>${t}</span></a>`).join('')}
     </nav>`;
   }
 

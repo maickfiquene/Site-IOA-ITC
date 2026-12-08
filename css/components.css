@@ -83,15 +83,17 @@
 
 /* Mobile action bar */
 .mbar {
-  position: fixed; inset: auto 0 0; z-index: 40; display: grid; grid-template-columns: repeat(3, 1fr);
+  position: fixed; inset: auto 0 0; z-index: 40; display: grid; grid-template-columns: repeat(4, 1fr);
   background: var(--surface); border-top: 1px solid var(--line); padding-bottom: var(--safe-b);
   box-shadow: var(--shadow-up);
 }
 .mbar a {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  height: var(--mbar-h); color: var(--heading); text-decoration: none; font-size: .78rem; font-weight: 500;
+  height: var(--mbar-h); color: var(--heading); text-decoration: none;
+  font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
 }
-.mbar .mbar__wa { color: var(--green-ink); }
+.mbar .ico { width: 22px; height: 22px; }
+.mbar a[aria-current="page"] { color: var(--accent); }
 @media (min-width: 1080px) { .mbar { display: none; } }
 
 /* Footer */
